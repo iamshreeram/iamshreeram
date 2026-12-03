@@ -1,0 +1,51 @@
+# profile.config.toml
+# Controls how README.md is generated. EDIT THIS FILE, never README.md (it is overwritten).
+# After editing:  python3 profile-v2/render.py --check     (validates everything)
+# A GitHub Action (.github/workflows/rotate-readme.yml) re-renders README.md every hour.
+
+# mix    = ONE layout that blends Synthwave + Genome helix + Bento + Orbit + Flame graph;
+#          only the colour theme changes with the time of day.
+# rotate = the WHOLE layout switches between your favourite variants.
+# fixed  = always the same variant (see [fixed]).
+mode = "mix"
+
+# Your local time zone (IANA name). The schedule below is read in this zone.
+timezone = "Asia/Kolkata"
+
+# Small "morning edition ..." line at the bottom of the README.
+show_footer = true
+
+[projects]
+columns = 3            # compact project grid: 2 (big), 3 (default), 4 (tiny)
+
+# ---------------------------------------------------------------- mode = "fixed"
+[fixed]
+variant = "14-synthwave"
+
+# ---------------------------------------------------------------- mode = "mix"
+# Times are 24h HH:MM, [from, to). A slot may wrap past midnight (21:00 -> 05:00).
+# Themes: orange, aurora, synth, green
+[mix]
+schedule = [
+  { from = "05:00", to = "11:00", theme = "orange", label = "morning" },
+  { from = "11:00", to = "17:00", theme = "aurora", label = "afternoon" },
+  { from = "17:00", to = "21:00", theme = "synth",  label = "evening" },
+  { from = "21:00", to = "05:00", theme = "green",  label = "night" },
+]
+
+# ---------------------------------------------------------------- mode = "rotate"
+# Variants: 04-flame-observability, 05-genome-helix, 06-orbit-skills, 09-bento, 14-synthwave
+# (any NN-name from profile-v2/ also works).
+[rotate]
+strategy = "schedule"   # "schedule" = by time of day | "cycle" = next variant every cycle_hours
+
+schedule = [
+  { from = "05:00", to = "09:00", variant = "04-flame-observability", label = "early" },
+  { from = "09:00", to = "13:00", variant = "09-bento",               label = "morning" },
+  { from = "13:00", to = "17:00", variant = "06-orbit-skills",        label = "afternoon" },
+  { from = "17:00", to = "21:00", variant = "05-genome-helix",        label = "evening" },
+  { from = "21:00", to = "05:00", variant = "14-synthwave",           label = "night" },
+]
+
+cycle_hours = 3
+cycle = ["04-flame-observability", "05-genome-helix", "06-orbit-skills", "09-bento", "14-synthwave"]
